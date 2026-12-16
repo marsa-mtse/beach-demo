@@ -64,13 +64,39 @@ main{padding:0 14px 8px;margin-top:-52px;position:relative}
 }
 .head .pill.dim{color:var(--ink-3);background:var(--bg)}
 
+.date-field{
+  width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:13px 14px; border:1.5px solid var(--line); border-radius:14px; background:#fff;
+  font:inherit; font-size:15px; font-weight:700; color:var(--ink); cursor:pointer; text-align:start;
+}
+.date-field svg{width:18px;height:18px;color:var(--sea-700);flex:none}
+.date-field span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.datepicker{
+  margin-top:9px; background:#fff; border:1.5px solid var(--line);
+  border-radius:16px; box-shadow:var(--shadow); padding:11px;
+}
+.datepicker[hidden]{display:none}
+.dp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.dp-head b{font-size:13.5px}
+.dp-nav{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;
+  display:grid;place-items:center;color:var(--ink-2);font-size:15px;line-height:1;cursor:pointer}
+.dp-week{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:5px}
+.dp-week span{text-align:center;font-size:10px;color:var(--ink-3)}
+.dp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.dp-day{aspect-ratio:1;border:1px solid transparent;background:none;border-radius:10px;
+  font:inherit;font-size:12.5px;color:var(--ink);cursor:pointer}
+.dp-day.today{border-color:#e2eff1;background:#e2eff1}
+.dp-day.on{background:var(--sea-800);color:#fff;font-weight:700}
+.dp-day.past{color:#c3ccd0;cursor:not-allowed}
+.dp-empty{display:block}
 label.f{display:block;font-size:12.5px;color:var(--ink-2);font-weight:600;margin-bottom:6px}
 input[type=date],input[type=text],input[type=tel]{
   width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;
   font:inherit;font-size:15px;background:#fff;color:var(--ink);
 }
 input:focus{outline:none;border-color:var(--sea-600);box-shadow:0 0 0 4px rgba(23,136,154,.12)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.grid2 > div{min-width:0}
 .stepper{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
   border:1.5px solid var(--line);border-radius:14px;padding:7px 8px;background:#fff;
@@ -193,8 +219,14 @@ input:focus{outline:none;border-color:var(--sea-600);box-shadow:0 0 0 4px rgba(2
     <div class="head"><span class="n">1</span><h2>التواريخ</h2></div>
     <div class="grid2">
       <div>
-        <label class="f" for="from">تاريخ الوصول</label>
-        <input class="num" type="date" id="from">
+        <label class="f">تاريخ الوصول</label>
+        <button type="button" class="date-field" id="startField">
+          <span id="startLabel">…</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>
+          </svg>
+        </button>
+        <div class="datepicker" id="startPicker" hidden></div>
       </div>
       <div>
         <label class="f">عدد الأيام</label>
@@ -287,11 +319,86 @@ input:focus{outline:none;border-color:var(--sea-600);box-shadow:0 0 0 4px rgba(2
     return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
   }
   function money(n) { return Number(n).toLocaleString('en-US') + ' ج.م'; }
+
+  const AR_WEEK = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
+
+  function monthTitle(month) {
+    const parts = month.split('-').map(Number);
+    return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { month: 'long', year: 'numeric' })
+      .format(new Date(parts[0], parts[1] - 1, 2));
+  }
+
+  function monthDays(month) {
+    const parts = month.split('-').map(Number);
+    const first = new Date(parts[0], parts[1] - 1, 1);
+    const total = new Date(parts[0], parts[1], 0).getDate();
+    const lead = (first.getDay() + 1) % 7; // Saturday-first
+    const cells = [];
+    for (let i = 0; i < lead; i += 1) cells.push(null);
+    for (let day = 1; day <= total; day += 1) cells.push(month + '-' + String(day).padStart(2, '0'));
+    return cells;
+  }
+
+  function wireDatePicker(field, panel, label, getValue, onPick) {
+    let view = getValue().slice(0, 7);
+    const paint = () => {
+      const today = todayISO();
+      const cells = monthDays(view).map((iso) => {
+        if (!iso) return '<span class="dp-empty"></span>';
+        const day = Number(iso.slice(8));
+        const cls = ['dp-day'];
+        if (iso === getValue()) cls.push('on');
+        if (iso === today) cls.push('today');
+        if (iso < today) cls.push('past');
+        return '<button type="button" class="' + cls.join(' ') + '" data-day="' + iso + '"' +
+          (iso < today ? ' disabled' : '') + '>' + day + '</button>';
+      }).join('');
+      panel.innerHTML =
+        '<div class="dp-head"><button type="button" class="dp-nav" data-step="-1">‹</button>' +
+        '<b>' + monthTitle(view) + '</b>' +
+        '<button type="button" class="dp-nav" data-step="1">›</button></div>' +
+        '<div class="dp-week">' + AR_WEEK.map((d) => '<span>' + d + '</span>').join('') + '</div>' +
+        '<div class="dp-grid">' + cells + '</div>';
+      panel.querySelectorAll('[data-step]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const parts = view.split('-').map(Number);
+          const next = new Date(parts[0], parts[1] - 1 + Number(b.dataset.step), 1);
+          view = next.toISOString().slice(0, 7);
+          paint();
+        });
+      });
+      panel.querySelectorAll('[data-day]').forEach((b) => {
+        b.addEventListener('click', () => {
+          if (b.disabled) return;
+          onPick(b.dataset.day);
+          label.textContent = fmtDate(b.dataset.day);
+          panel.hidden = true;
+        });
+      });
+    };
+    field.addEventListener('click', () => {
+      panel.hidden = !panel.hidden;
+      if (!panel.hidden) {
+        view = getValue().slice(0, 7);
+        paint();
+      }
+    });
+  }
   function arCount(n, one, two, few) {
     if (n === 1) return one;
     if (n === 2) return two;
     if (n >= 3 && n <= 10) return few;
     return one;
+  }
+
+  if (DEMO && window.__guest) {
+    try {
+      const list = JSON.parse(localStorage.getItem('beach_guest_bookings_v1') || '[]');
+      list.forEach((g) => {
+        const u = window.__guest.units.find((x) => x.code === g.unit_code);
+        if (u) window.__guest.bookings.push({ unit_id: u.id, start_date: g.start_date, end_date: g.end_date, status: 'active' });
+      });
+    } catch (e) { /* demo only */ }
   }
 
   const S = {
@@ -384,8 +491,7 @@ input:focus{outline:none;border-color:var(--sea-600);box-shadow:0 0 0 4px rgba(2
   }
 
   function renderDates() {
-    $('#from').value = S.from;
-    $('#from').min = todayISO();
+    $('#startLabel').textContent = fmtDate(S.from);
     $('#days-val').textContent = S.days;
     $('#days-word').textContent = arCount(S.days, 'يوم', 'يومين', 'أيام');
     $('#guests-val').textContent = S.guests;
@@ -526,11 +632,14 @@ input:focus{outline:none;border-color:var(--sea-600);box-shadow:0 0 0 4px rgba(2
   /* --------------------------------------------------------------- wire */
 
   function wire() {
-    $('#from').addEventListener('change', () => {
-      const v = $('#from').value || todayISO();
-      S.from = v < todayISO() ? todayISO() : v;
-      S.chosen = null; renderDates(); refresh();
-    });
+    wireDatePicker($('#startField'), $('#startPicker'), $('#startLabel'),
+      () => S.from,
+      (iso) => {
+        S.from = iso;
+        S.chosen = null;
+        renderDates();
+        refresh();
+      });
     const step = (key, d, min, max) => {
       S[key] = Math.max(min, Math.min(max, S[key] + d));
       if (key === 'guests') S.chosen = S.chosen && S.chosen.capacity >= S.guests ? S.chosen : null;
