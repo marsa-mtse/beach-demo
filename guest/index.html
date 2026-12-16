@@ -210,6 +210,19 @@ body.compact main{margin-top:-20px}
 .ev .btn{padding:10px 16px;font-size:13.5px;border-radius:12px}
 .ev .left{font-size:11.5px;color:var(--ink-3);margin-top:6px}
 
+/* ---------- desktop ---------- */
+@media (min-width: 760px){
+  .wrap{max-width:780px}
+  main{padding:0 20px 8px}
+  #menuList{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #menuList .item{margin-bottom:0}
+  #eventList{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  #eventList .ev{margin-bottom:0}
+  #gameList{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  #gameList .ev{margin-bottom:0}
+  .tabs{max-width:780px}
+}
+
 /* ---------- bottom bar ---------- */
 .bar{
   position:fixed;inset:auto 0 0 0;z-index:20;background:rgba(255,255,255,.96);
