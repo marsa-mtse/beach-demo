@@ -345,6 +345,22 @@ input:focus{outline:none;border-color:var(--sea-600);box-shadow:0 0 0 4px rgba(2
       const deposit = Math.round((total * pct) / 100);
       const id = 9000 + g.bookings.length;
       g.bookings.push({ unit_id: unit.id, start_date: payload.from, end_date: to, status: 'active' });
+      try {
+        const GK = 'beach_guest_bookings_v1';
+        const list = JSON.parse(localStorage.getItem(GK) || '[]');
+        list.push({
+          guest_key: 'g' + Date.now() + Math.floor(Math.random() * 1000),
+          unit_code: unit.code,
+          guest_name: payload.name,
+          guest_phone: payload.phone,
+          start_date: payload.from,
+          end_date: to,
+          guests: payload.guests,
+          total: total,
+          created_at: new Date().toISOString(),
+        });
+        localStorage.setItem(GK, JSON.stringify(list));
+      } catch (e) { /* demo only */ }
       return { booking: { id: id, ref: 'B' + String(id).padStart(5, '0'), unit_code: unit.code,
         zone: unit.zone, type_label: unit.type_label, from: payload.from, to: to, days: payload.days,
         guests: payload.guests, total: total, deposit: deposit, balance: total - deposit,
