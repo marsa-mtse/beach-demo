@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04262e">
+<title>احجز مكانك على البحر</title>
+<style>
+:root{
+  --sea-950:#04262e; --sea-900:#073b47; --sea-800:#0b4b57; --sea-700:#0f6371; --sea-600:#17889a;
+  --gold:#c08a2c; --gold-2:#e0ab52; --gold-soft:#f8edda;
+  --ink:#0f2830; --ink-2:#40606b; --ink-3:#77909a;
+  --bg:#f6f2ea; --card:#fff; --sand:#f3e8d5; --sand-2:#e6d8bf; --line:#e7dfd0;
+  --green:#2c7f5b; --green-bg:#e6f4ee; --red:#b8473a; --red-bg:#fbeae7;
+  --r:20px; --shadow:0 18px 40px rgba(6,40,48,.10); --shadow-lg:0 24px 60px rgba(6,40,48,.18);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"SF Arabic","Segoe UI","Noto Naskh Arabic",system-ui,-apple-system,sans-serif;
+  background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased;
+  padding-bottom:104px;
+}
+.wrap{max-width:560px;margin:0 auto}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;color:#fff;padding:26px 20px 74px;text-align:center;
+  background:linear-gradient(170deg,var(--sea-950) 0%,var(--sea-800) 62%,#0d5561 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto 0 -1px 0;height:34px;
+  background:radial-gradient(120% 100% at 50% 0%,transparent 58%,var(--bg) 59%);
+}
+.hero .sun{
+  width:52px;height:52px;margin:0 auto 14px;border-radius:50%;
+  background:radial-gradient(circle at 50% 42%,var(--gold-2),var(--gold));
+  box-shadow:0 0 0 9px rgba(224,171,82,.16),0 0 0 20px rgba(224,171,82,.08);
+}
+.hero h1{font-size:26px;margin:0 0 6px;letter-spacing:-.6px}
+.hero .city{margin:0;font-size:13.5px;opacity:.82}
+.hero .tags{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.hero .tags span{
+  font-size:11.5px;padding:6px 12px;border-radius:999px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);
+}
+
+/* ---------- cards ---------- */
+main{padding:0 14px 8px;margin-top:-52px;position:relative}
+.card{
+  background:var(--card);border-radius:var(--r);padding:18px;margin-bottom:14px;
+  box-shadow:var(--shadow);
+}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.head .n{
+  width:26px;height:26px;flex:none;border-radius:9px;display:grid;place-items:center;
+  background:var(--sea-950);color:#fff;font-size:13px;font-weight:700;
+}
+.head h2{font-size:16.5px;margin:0;letter-spacing:-.3px}
+.head .pill{
+  margin-inline-start:auto;font-size:11.5px;font-weight:700;color:var(--sea-800);
+  background:var(--sea-100,#e2eff1);padding:5px 10px;border-radius:999px;
+}
+.head .pill.dim{color:var(--ink-3);background:var(--bg)}
+
+label.f{display:block;font-size:12.5px;color:var(--ink-2);font-weight:600;margin-bottom:6px}
+input[type=date],input[type=text],input[type=tel]{
+  width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;
+  font:inherit;font-size:15px;background:#fff;color:var(--ink);
+}
+input:focus{outline:none;border-color:var(--sea-600);box-shadow:0 0 0 4px rgba(23,136,154,.12)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stepper{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  border:1.5px solid var(--line);border-radius:14px;padding:7px 8px;background:#fff;
+}
+.stepper button{
+  width:34px;height:34px;border-radius:11px;border:none;background:var(--sand);
+  color:var(--sea-900);font-size:19px;font-weight:700;cursor:pointer;line-height:1;
+}
+.stepper button:disabled{opacity:.4}
+.stepper .v{font-size:15px;font-weight:700;min-width:56px;text-align:center}
+.stepper .v small{display:block;font-size:10.5px;color:var(--ink-3);font-weight:600}
+.hint{font-size:12px;color:var(--ink-3);margin:10px 0 0;line-height:1.7}
+
+/* ---------- zones + units ---------- */
+.zone{margin-bottom:14px}
+.zone:last-child{margin-bottom:0}
+.zone h3{
+  font-size:13px;color:var(--ink-2);margin:0 0 9px;display:flex;align-items:center;gap:8px;
+}
+.zone h3 .ln{flex:1;height:1px;background:var(--line)}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px}
+.unit{
+  position:relative;text-align:right;border:1.5px solid var(--line);background:#fff;
+  border-radius:15px;padding:11px 11px 10px;cursor:pointer;font:inherit;color:inherit;
+  transition:transform .08s,border-color .12s,box-shadow .12s;
+}
+.unit:active{transform:scale(.98)}
+.unit .code{font-size:15px;font-weight:800;letter-spacing:-.2px}
+.unit .meta{font-size:11px;color:var(--ink-3);margin-top:2px}
+.unit .price{font-size:13px;font-weight:700;color:var(--sea-800);margin-top:7px}
+.unit .price span{font-size:10.5px;color:var(--ink-3);font-weight:600}
+.unit.on{border-color:var(--sea-700);box-shadow:0 0 0 3px rgba(15,99,113,.14)}
+.unit.on::after{
+  content:"";position:absolute;top:9px;left:9px;width:16px;height:16px;border-radius:50%;
+  background:var(--sea-800);
+  -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='white' d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/></svg>") center/11px no-repeat,linear-gradient(#000 0 0);
+  mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='white' d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/></svg>") center/11px no-repeat,linear-gradient(#000 0 0);
+}
+.unit.taken{
+  cursor:not-allowed;background:#f4f1ea;border-style:dashed;color:var(--ink-3);
+}
+.unit.taken .price{color:var(--ink-3)}
+.unit.taken .tag{
+  position:absolute;top:8px;left:8px;font-size:9.5px;font-weight:700;color:var(--red);
+  background:var(--red-bg);padding:2px 6px;border-radius:6px;
+}
+
+/* ---------- bottom bar ---------- */
+.bar{
+  position:fixed;inset:auto 0 0 0;z-index:20;background:rgba(255,255,255,.96);
+  border-top:1px solid var(--line);backdrop-filter:blur(12px);
+  padding:11px 14px calc(11px + env(safe-area-inset-bottom));
+}
+.bar .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bar .sum{flex:1;min-width:0}
+.bar .sum b{display:block;font-size:15px}
+.bar .sum span{font-size:11.5px;color:var(--ink-3)}
+.btn{
+  border:none;border-radius:15px;padding:14px 22px;font:inherit;font-size:15px;font-weight:800;
+  background:var(--sea-900);color:#fff;cursor:pointer;
+}
+.btn:disabled{background:var(--grey,#8a9aa1);opacity:.7}
+.btn.wide{width:100%;margin-top:6px}
+
+/* ---------- sheet ---------- */
+.sheet{
+  position:fixed;inset:0;z-index:40;display:none;align-items:flex-end;
+  background:rgba(4,38,46,.45);
+}
+.sheet.open{display:flex}
+.sheet .box{
+  width:100%;max-width:560px;margin:0 auto;background:var(--card);
+  border-radius:26px 26px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));
+  max-height:92vh;overflow:auto;
+}
+.sheet .grab{width:44px;height:4px;border-radius:99px;background:var(--sand-2);margin:0 auto 16px}
+.sheet h2{font-size:18px;margin:0 0 4px}
+.sheet .sub{font-size:12.5px;color:var(--ink-3);margin:0 0 16px}
+.sumline{
+  display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:9px 0;
+  border-bottom:1px dashed var(--line);
+}
+.sumline:last-of-type{border-bottom:none}
+.sumline b{font-weight:700}
+.sumline.total b{font-size:16px}
+.sumline.dep b{color:var(--sea-800)}
+.sumline.bal b{color:var(--gold)}
+.field{margin-bottom:12px}
+.err{
+  background:var(--red-bg);color:var(--red);border-radius:12px;padding:10px 12px;
+  font-size:12.5px;margin-bottom:12px;display:none;
+}
+.err.on{display:block}
+
+/* ---------- done ---------- */
+.done{padding:26px 18px 40px;text-align:center}
+.done .tick{
+  width:74px;height:74px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;
+  background:var(--green-bg);color:var(--green);font-size:34px;
+}
+.done h2{font-size:22px;margin:0 0 8px}
+.done p{font-size:13.5px;color:var(--ink-2);line-height:1.8;margin:0 auto 18px;max-width:380px}
+.done .ref{
+  display:inline-block;font-size:13px;font-weight:800;letter-spacing:.5px;
+  background:var(--sand);color:var(--sea-900);padding:7px 14px;border-radius:10px;margin-bottom:18px;
+}
+.done .card{text-align:right}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="sun"></div>
+  <h1 id="beach-name">شاطئ النسمة</h1>
+  <p class="city" id="beach-city">مرسى مطروح</p>
+  <div class="tags"><span>من غير تسجيل</span><span>المالك بيأكد الحجز</span><span>الدفع عند الوصول</span></div>
+</div>
+
+<main id="main" class="wrap">
+  <section class="card">
+    <div class="head"><span class="n">1</span><h2>التواريخ</h2></div>
+    <div class="grid2">
+      <div>
+        <label class="f" for="from">تاريخ الوصول</label>
+        <input class="num" type="date" id="from">
+      </div>
+      <div>
+        <label class="f">عدد الأيام</label>
+        <div class="stepper">
+          <button type="button" id="days-minus" aria-label="أقل">−</button>
+          <div class="v num"><span id="days-val">1</span><small id="days-word">يوم</small></div>
+          <button type="button" id="days-plus" aria-label="أكتر">+</button>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:14px">
+      <label class="f">عدد الأفراد</label>
+      <div class="stepper">
+        <button type="button" id="guests-minus" aria-label="أقل">−</button>
+        <div class="v num"><span id="guests-val">2</span><small id="guests-word">فرد</small></div>
+        <button type="button" id="guests-plus" aria-label="أكتر">+</button>
+      </div>
+    </div>
+    <p class="hint" id="range-hint">اختار التاريخ وعدد الأيام، وإحنا نوريك المتاح.</p>
+  </section>
+
+  <section class="card">
+    <div class="head">
+      <span class="n">2</span><h2>اختار مكانك</h2>
+      <span class="pill num" id="free-count">…</span>
+    </div>
+    <div id="zones"><p class="hint">بنجهز المتاح…</p></div>
+  </section>
+
+  <section class="card">
+    <div class="head"><span class="n">3</span><h2>بياناتك</h2></div>
+    <div class="field">
+      <label class="f" for="gname">الاسم</label>
+      <input type="text" id="gname" placeholder="اسمك" autocomplete="name">
+    </div>
+    <div class="field">
+      <label class="f" for="gphone">رقم الموبايل</label>
+      <input class="num" type="tel" id="gphone" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel">
+    </div>
+    <p class="hint">رقمك بيوصل للمالك بس، عشان يتواصل معاك ويأكد الحجز.</p>
+    <div class="err" id="err"></div>
+    <button class="btn wide" id="cta" disabled>اختار مكان الأول</button>
+  </section>
+
+  <p class="hint" style="text-align:center;padding:6px 0 18px">الحجز مش نهائي غير لما المالك يأكد. مفيش دفع أونلاين.</p>
+</main>
+
+<div class="bar">
+  <div class="in">
+    <div class="sum">
+      <b class="num" id="bar-total">—</b>
+      <span id="bar-sub">مفيش مكان مختار</span>
+    </div>
+    <button class="btn" id="bar-btn" disabled>احجز</button>
+  </div>
+</div>
+
+<div class="sheet" id="sheet">
+  <div class="box">
+    <div class="grab"></div>
+    <h2>تأكيد الحجز</h2>
+    <p class="sub" id="sheet-sub">راجع التفاصيل قبل ما تبعت.</p>
+    <div id="sheet-lines"></div>
+    <div class="err" id="sheet-err"></div>
+    <button class="btn wide" id="confirm">ابعت طلب الحجز</button>
+    <button class="btn wide" id="cancel" style="background:#eef1f2;color:var(--ink-2);margin-top:8px">رجوع</button>
+  </div>
+</div>
+
+<script>window.__GUEST_DEMO__ = true; window.__guest = {"beach": {"name": "شاطئ النسمة", "city": "مرسى مطروح", "currency": "ج.م", "deposit_percent": 30, "today": "2026-12-16", "max_days": 30}, "units": [{"id": 1, "code": "A1", "type": "umbrella", "capacity": 4, "price": 350, "zone": "الصف الأول على البحر", "type_label": "شماسة"}, {"id": 2, "code": "A2", "type": "umbrella", "capacity": 4, "price": 350, "zone": "الصف الأول على البحر", "type_label": "شماسة"}, {"id": 3, "code": "A3", "type": "umbrella", "capacity": 4, "price": 350, "zone": "الصف الأول على البحر", "type_label": "شماسة"}, {"id": 4, "code": "A4", "type": "umbrella", "capacity": 4, "price": 350, "zone": "الصف الأول على البحر", "type_label": "شماسة"}, {"id": 5, "code": "A5", "type": "umbrella", "capacity": 4, "price": 350, "zone": "الصف الأول على البحر", "type_label": "شماسة"}, {"id": 6, "code": "A6", "type": "umbrella", "capacity": 4, "price": 350, "zone": "الصف الأول على البحر", "type_label": "شماسة"}, {"id": 7, "code": "A7", "type": "umbrella", "capacity": 4, "price": 350, "zone": "الصف الأول على البحر", "type_label": "شماسة"}, {"id": 8, "code": "A8", "type": "umbrella", "capacity": 4, "price": 350, "zone": "الصف الأول على البحر", "type_label": "شماسة"}, {"id": 9, "code": "A9", "type": "umbrella", "capacity": 4, "price": 350, "zone": "الصف الأول على البحر", "type_label": "شماسة"}, {"id": 10, "code": "A10", "type": "umbrella", "capacity": 4, "price": 350, "zone": "الصف الأول على البحر", "type_label": "شماسة"}, {"id": 11, "code": "A11", "type": "umbrella", "capacity": 4, "price": 350, "zone": "الصف الأول على البحر", "type_label": "شماسة"}, {"id": 12, "code": "A12", "type": "umbrella", "capacity": 4, "price": 350, "zone": "الصف الأول على البحر", "type_label": "شماسة"}, {"id": 13, "code": "B1", "type": "umbrella", "capacity": 4, "price": 250, "zone": "الصف التاني", "type_label": "شماسة"}, {"id": 14, "code": "B2", "type": "umbrella", "capacity": 4, "price": 250, "zone": "الصف التاني", "type_label": "شماسة"}, {"id": 15, "code": "B3", "type": "umbrella", "capacity": 4, "price": 250, "zone": "الصف التاني", "type_label": "شماسة"}, {"id": 16, "code": "B4", "type": "umbrella", "capacity": 4, "price": 250, "zone": "الصف التاني", "type_label": "شماسة"}, {"id": 17, "code": "B5", "type": "umbrella", "capacity": 4, "price": 250, "zone": "الصف التاني", "type_label": "شماسة"}, {"id": 18, "code": "B6", "type": "umbrella", "capacity": 4, "price": 250, "zone": "الصف التاني", "type_label": "شماسة"}, {"id": 19, "code": "B7", "type": "umbrella", "capacity": 4, "price": 250, "zone": "الصف التاني", "type_label": "شماسة"}, {"id": 20, "code": "B8", "type": "umbrella", "capacity": 4, "price": 250, "zone": "الصف التاني", "type_label": "شماسة"}, {"id": 21, "code": "B9", "type": "umbrella", "capacity": 4, "price": 250, "zone": "الصف التاني", "type_label": "شماسة"}, {"id": 22, "code": "B10", "type": "umbrella", "capacity": 4, "price": 250, "zone": "الصف التاني", "type_label": "شماسة"}, {"id": 23, "code": "B11", "type": "umbrella", "capacity": 4, "price": 250, "zone": "الصف التاني", "type_label": "شماسة"}, {"id": 24, "code": "B12", "type": "umbrella", "capacity": 4, "price": 250, "zone": "الصف التاني", "type_label": "شماسة"}, {"id": 25, "code": "B13", "type": "umbrella", "capacity": 4, "price": 250, "zone": "الصف التاني", "type_label": "شماسة"}, {"id": 27, "code": "F1", "type": "table", "capacity": 5, "price": 300, "zone": "منطقة العائلات", "type_label": "طربيزة"}, {"id": 28, "code": "F2", "type": "table", "capacity": 5, "price": 300, "zone": "منطقة العائلات", "type_label": "طربيزة"}, {"id": 29, "code": "F3", "type": "table", "capacity": 5, "price": 300, "zone": "منطقة العائلات", "type_label": "طربيزة"}, {"id": 30, "code": "F4", "type": "table", "capacity": 5, "price": 300, "zone": "منطقة العائلات", "type_label": "طربيزة"}, {"id": 31, "code": "F5", "type": "table", "capacity": 5, "price": 300, "zone": "منطقة العائلات", "type_label": "طربيزة"}, {"id": 32, "code": "F6", "type": "table", "capacity": 5, "price": 300, "zone": "منطقة العائلات", "type_label": "طربيزة"}, {"id": 33, "code": "F7", "type": "table", "capacity": 5, "price": 300, "zone": "منطقة العائلات", "type_label": "طربيزة"}, {"id": 34, "code": "F8", "type": "table", "capacity": 5, "price": 300, "zone": "منطقة العائلات", "type_label": "طربيزة"}, {"id": 35, "code": "C1", "type": "cabana", "capacity": 6, "price": 900, "zone": "الكبائن", "type_label": "كبينة"}, {"id": 36, "code": "C2", "type": "cabana", "capacity": 6, "price": 900, "zone": "الكبائن", "type_label": "كبينة"}, {"id": 37, "code": "C3", "type": "cabana", "capacity": 6, "price": 900, "zone": "الكبائن", "type_label": "كبينة"}, {"id": 38, "code": "C4", "type": "cabana", "capacity": 6, "price": 900, "zone": "الكبائن", "type_label": "كبينة"}], "bookings": [{"unit_id": 11, "start_date": "2026-10-01", "end_date": "2026-10-03", "status": "active"}, {"unit_id": 16, "start_date": "2026-10-01", "end_date": "2026-10-02", "status": "active"}, {"unit_id": 22, "start_date": "2026-10-01", "end_date": "2026-10-02", "status": "active"}, {"unit_id": 25, "start_date": "2026-10-01", "end_date": "2026-10-02", "status": "active"}, {"unit_id": 26, "start_date": "2026-10-01", "end_date": "2026-10-03", "status": "active"}, {"unit_id": 28, "start_date": "2026-10-01", "end_date": "2026-10-04", "status": "active"}, {"unit_id": 29, "start_date": "2026-10-01", "end_date": "2026-10-08", "status": "active"}, {"unit_id": 35, "start_date": "2026-10-01", "end_date": "2026-10-03", "status": "active"}, {"unit_id": 4, "start_date": "2026-10-02", "end_date": "2026-10-03", "status": "active"}, {"unit_id": 22, "start_date": "2026-10-02", "end_date": "2026-10-03", "status": "active"}, {"unit_id": 33, "start_date": "2026-10-02", "end_date": "2026-10-04", "status": "active"}, {"unit_id": 34, "start_date": "2026-10-02", "end_date": "2026-10-04", "status": "active"}, {"unit_id": 38, "start_date": "2026-10-02", "end_date": "2026-10-03", "status": "active"}, {"unit_id": 1, "start_date": "2026-10-03", "end_date": "2026-10-05", "status": "active"}, {"unit_id": 2, "start_date": "2026-10-03", "end_date": "2026-10-04", "status": "active"}, {"unit_id": 9, "start_date": "2026-10-03", "end_date": "2026-10-04", "status": "active"}, {"unit_id": 12, "start_date": "2026-10-03", "end_date": "2026-10-04", "status": "active"}, {"unit_id": 18, "start_date": "2026-10-03", "end_date": "2026-10-05", "status": "active"}, {"unit_id": 30, "start_date": "2026-10-03", "end_date": "2026-10-10", "status": "active"}, {"unit_id": 3, "start_date": "2026-10-04", "end_date": "2026-10-05", "status": "active"}, {"unit_id": 7, "start_date": "2026-10-04", "end_date": "2026-10-05", "status": "active"}, {"unit_id": 9, "start_date": "2026-10-04", "end_date": "2026-10-05", "status": "active"}, {"unit_id": 14, "start_date": "2026-10-04", "end_date": "2026-10-06", "status": "active"}, {"unit_id": 24, "start_date": "2026-10-04", "end_date": "2026-10-07", "status": "active"}, {"unit_id": 27, "start_date": "2026-10-04", "end_date": "2026-10-06", "status": "active"}, {"unit_id": 37, "start_date": "2026-10-04", "end_date": "2026-10-07", "status": "active"}, {"unit_id": 16, "start_date": "2026-10-05", "end_date": "2026-10-07", "status": "active"}, {"unit_id": 19, "start_date": "2026-10-05", "end_date": "2026-10-10", "status": "active"}, {"unit_id": 32, "start_date": "2026-10-05", "end_date": "2026-10-10", "status": "active"}, {"unit_id": 1, "start_date": "2026-10-06", "end_date": "2026-10-07", "status": "active"}, {"unit_id": 5, "start_date": "2026-10-06", "end_date": "2026-10-08", "status": "active"}, {"unit_id": 15, "start_date": "2026-10-06", "end_date": "2026-10-08", "status": "active"}, {"unit_id": 17, "start_date": "2026-10-06", "end_date": "2026-10-11", "status": "active"}, {"unit_id": 25, "start_date": "2026-10-06", "end_date": "2026-10-13", "status": "active"}, {"unit_id": 27, "start_date": "2026-10-06", "end_date": "2026-10-07", "status": "active"}, {"unit_id": 33, "start_date": "2026-10-06", "end_date": "2026-10-07", "status": "active"}, {"unit_id": 36, "start_date": "2026-10-06", "end_date": "2026-10-07", "status": "active"}, {"unit_id": 20, "start_date": "2026-10-07", "end_date": "2026-10-09", "status": "active"}, {"unit_id": 24, "start_date": "2026-10-07", "end_date": "2026-10-12", "status": "active"}, {"unit_id": 1, "start_date": "2026-10-08", "end_date": "2026-10-09", "status": "active"}, {"unit_id": 16, "start_date": "2026-10-08", "end_date": "2026-10-10", "status": "active"}, {"unit_id": 35, "start_date": "2026-10-08", "end_date": "2026-10-09", "status": "active"}, {"unit_id": 7, "start_date": "2026-10-09", "end_date": "2026-10-11", "status": "active"}, {"unit_id": 20, "start_date": "2026-10-09", "end_date": "2026-10-10", "status": "active"}, {"unit_id": 23, "start_date": "2026-10-09", "end_date": "2026-10-10", "status": "active"}, {"unit_id": 35, "start_date": "2026-10-09", "end_date": "2026-10-12", "status": "active"}, {"unit_id": 37, "start_date": "2026-10-09", "end_date": "2026-10-11", "status": "active"}, {"unit_id": 21, "start_date": "2026-10-10", "end_date": "2026-10-13", "status": "active"}, {"unit_id": 31, "start_date": "2026-10-10", "end_date": "2026-10-11", "status": "active"}, {"unit_id": 38, "start_date": "2026-10-10", "end_date": "2026-10-11", "status": "active"}, {"unit_id": 27, "start_date": "2026-10-11", "end_date": "2026-10-12", "status": "active"}, {"unit_id": 29, "start_date": "2026-10-11", "end_date": "2026-10-13", "status": "active"}, {"unit_id": 30, "start_date": "2026-10-11", "end_date": "2026-10-18", "status": "active"}, {"unit_id": 13, "start_date": "2026-10-12", "end_date": "2026-10-13", "status": "active"}, {"unit_id": 16, "start_date": "2026-10-12", "end_date": "2026-10-19", "status": "active"}, {"unit_id": 17, "start_date": "2026-10-12", "end_date": "2026-10-15", "status": "active"}, {"unit_id": 19, "start_date": "2026-10-12", "end_date": "2026-10-13", "status": "active"}, {"unit_id": 24, "start_date": "2026-10-12", "end_date": "2026-10-14", "status": "active"}, {"unit_id": 27, "start_date": "2026-10-12", "end_date": "2026-10-14", "status": "active"}, {"unit_id": 31, "start_date": "2026-10-12", "end_date": "2026-10-17", "status": "active"}, {"unit_id": 36, "start_date": "2026-10-12", "end_date": "2026-10-14", "status": "active"}, {"unit_id": 1, "start_date": "2026-10-13", "end_date": "2026-10-15", "status": "active"}, {"unit_id": 6, "start_date": "2026-10-13", "end_date": "2026-10-14", "status": "active"}, {"unit_id": 9, "start_date": "2026-10-13", "end_date": "2026-10-15", "status": "active"}, {"unit_id": 19, "start_date": "2026-10-13", "end_date": "2026-10-18", "status": "active"}, {"unit_id": 3, "start_date": "2026-10-14", "end_date": "2026-10-16", "status": "active"}, {"unit_id": 4, "start_date": "2026-10-14", "end_date": "2026-10-17", "status": "active"}, {"unit_id": 13, "start_date": "2026-10-14", "end_date": "2026-10-15", "status": "active"}, {"unit_id": 21, "start_date": "2026-10-14", "end_date": "2026-10-19", "status": "active"}, {"unit_id": 22, "start_date": "2026-10-14", "end_date": "2026-10-19", "status": "active"}, {"unit_id": 26, "start_date": "2026-10-14", "end_date": "2026-10-15", "status": "active"}, {"unit_id": 7, "start_date": "2026-10-15", "end_date": "2026-10-20", "status": "active"}, {"unit_id": 12, "start_date": "2026-10-15", "end_date": "2026-10-17", "status": "active"}, {"unit_id": 23, "start_date": "2026-10-15", "end_date": "2026-10-22", "status": "active"}, {"unit_id": 27, "start_date": "2026-10-15", "end_date": "2026-10-17", "status": "active"}, {"unit_id": 28, "start_date": "2026-10-15", "end_date": "2026-10-22", "status": "active"}, {"unit_id": 29, "start_date": "2026-10-15", "end_date": "2026-10-17", "status": "active"}, {"unit_id": 3, "start_date": "2026-10-16", "end_date": "2026-10-18", "status": "active"}, {"unit_id": 14, "start_date": "2026-10-16", "end_date": "2026-10-17", "status": "active"}, {"unit_id": 15, "start_date": "2026-10-16", "end_date": "2026-10-18", "status": "active"}, {"unit_id": 25, "start_date": "2026-10-16", "end_date": "2026-10-23", "status": "active"}, {"unit_id": 10, "start_date": "2026-10-17", "end_date": "2026-10-18", "status": "active"}, {"unit_id": 4, "start_date": "2026-10-18", "end_date": "2026-10-19", "status": "active"}, {"unit_id": 5, "start_date": "2026-10-18", "end_date": "2026-10-23", "status": "active"}, {"unit_id": 15, "start_date": "2026-10-18", "end_date": "2026-10-23", "status": "active"}, {"unit_id": 20, "start_date": "2026-10-18", "end_date": "2026-10-23", "status": "active"}, {"unit_id": 30, "start_date": "2026-10-18", "end_date": "2026-10-20", "status": "active"}, {"unit_id": 36, "start_date": "2026-10-18", "end_date": "2026-10-19", "status": "active"}, {"unit_id": 12, "start_date": "2026-10-19", "end_date": "2026-10-21", "status": "active"}, {"unit_id": 17, "start_date": "2026-10-19", "end_date": "2026-10-21", "status": "active"}, {"unit_id": 18, "start_date": "2026-10-19", "end_date": "2026-10-22", "status": "active"}, {"unit_id": 19, "start_date": "2026-10-19", "end_date": "2026-10-21", "status": "active"}, {"unit_id": 26, "start_date": "2026-10-19", "end_date": "2026-10-26", "status": "active"}, {"unit_id": 27, "start_date": "2026-10-19", "end_date": "2026-10-24", "status": "active"}, {"unit_id": 37, "start_date": "2026-10-19", "end_date": "2026-10-20", "status": "active"}, {"unit_id": 2, "start_date": "2026-10-20", "end_date": "2026-10-21", "status": "active"}, {"unit_id": 8, "start_date": "2026-10-20", "end_date": "2026-10-22", "status": "active"}, {"unit_id": 14, "start_date": "2026-10-20", "end_date": "2026-10-21", "status": "active"}, {"unit_id": 22, "start_date": "2026-10-20", "end_date": "2026-10-27", "status": "active"}, {"unit_id": 31, "start_date": "2026-10-20", "end_date": "2026-10-27", "status": "active"}, {"unit_id": 7, "start_date": "2026-10-21", "end_date": "2026-10-26", "status": "active"}, {"unit_id": 37, "start_date": "2026-10-21", "end_date": "2026-10-22", "status": "active"}, {"unit_id": 17, "start_date": "2026-10-22", "end_date": "2026-10-23", "status": "active"}, {"unit_id": 24, "start_date": "2026-10-22", "end_date": "2026-10-24", "status": "active"}, {"unit_id": 35, "start_date": "2026-10-22", "end_date": "2026-10-24", "status": "active"}, {"unit_id": 1, "start_date": "2026-10-23", "end_date": "2026-10-24", "status": "active"}, {"unit_id": 4, "start_date": "2026-10-23", "end_date": "2026-10-25", "status": "active"}, {"unit_id": 12, "start_date": "2026-10-23", "end_date": "2026-10-30", "status": "active"}, {"unit_id": 13, "start_date": "2026-10-23", "end_date": "2026-10-26", "status": "active"}, {"unit_id": 15, "start_date": "2026-10-23", "end_date": "2026-10-26", "status": "active"}, {"unit_id": 16, "start_date": "2026-10-23", "end_date": "2026-10-24", "status": "active"}, {"unit_id": 17, "start_date": "2026-10-23", "end_date": "2026-10-26", "status": "active"}, {"unit_id": 18, "start_date": "2026-10-23", "end_date": "2026-10-25", "status": "active"}, {"unit_id": 33, "start_date": "2026-10-23", "end_date": "2026-10-28", "status": "active"}, {"unit_id": 37, "start_date": "2026-10-23", "end_date": "2026-10-30", "status": "active"}, {"unit_id": 1, "start_date": "2026-10-24", "end_date": "2026-10-25", "status": "active"}, {"unit_id": 2, "start_date": "2026-10-24", "end_date": "2026-10-31", "status": "active"}, {"unit_id": 6, "start_date": "2026-10-24", "end_date": "2026-10-31", "status": "active"}, {"unit_id": 10, "start_date": "2026-10-24", "end_date": "2026-10-27", "status": "active"}, {"unit_id": 14, "start_date": "2026-10-24", "end_date": "2026-10-31", "status": "active"}, {"unit_id": 19, "start_date": "2026-10-24", "end_date": "2026-10-27", "status": "active"}, {"unit_id": 20, "start_date": "2026-10-24", "end_date": "2026-10-25", "status": "active"}, {"unit_id": 21, "start_date": "2026-10-24", "end_date": "2026-10-26", "status": "active"}, {"unit_id": 32, "start_date": "2026-10-24", "end_date": "2026-10-26", "status": "active"}, {"unit_id": 24, "start_date": "2026-10-25", "end_date": "2026-10-30", "status": "active"}, {"unit_id": 29, "start_date": "2026-10-25", "end_date": "2026-10-27", "status": "active"}, {"unit_id": 34, "start_date": "2026-10-25", "end_date": "2026-10-26", "status": "active"}, {"unit_id": 35, "start_date": "2026-10-25", "end_date": "2026-10-26", "status": "active"}, {"unit_id": 1, "start_date": "2026-10-26", "end_date": "2026-10-27", "status": "active"}, {"unit_id": 7, "start_date": "2026-10-26", "end_date": "2026-10-27", "status": "active"}, {"unit_id": 11, "start_date": "2026-10-26", "end_date": "2026-11-02", "status": "active"}, {"unit_id": 17, "start_date": "2026-10-26", "end_date": "2026-10-28", "status": "active"}, {"unit_id": 20, "start_date": "2026-10-26", "end_date": "2026-10-28", "status": "active"}, {"unit_id": 21, "start_date": "2026-10-26", "end_date": "2026-10-27", "status": "active"}, {"unit_id": 25, "start_date": "2026-10-26", "end_date": "2026-10-27", "status": "active"}, {"unit_id": 27, "start_date": "2026-10-26", "end_date": "2026-10-28", "status": "active"}, {"unit_id": 13, "start_date": "2026-10-27", "end_date": "2026-10-30", "status": "active"}, {"unit_id": 29, "start_date": "2026-10-27", "end_date": "2026-10-28", "status": "active"}, {"unit_id": 30, "start_date": "2026-10-27", "end_date": "2026-10-28", "status": "active"}, {"unit_id": 31, "start_date": "2026-10-27", "end_date": "2026-10-28", "status": "active"}, {"unit_id": 32, "start_date": "2026-10-27", "end_date": "2026-10-30", "status": "active"}, {"unit_id": 1, "start_date": "2026-10-28", "end_date": "2026-10-29", "status": "active"}, {"unit_id": 16, "start_date": "2026-10-28", "end_date": "2026-10-30", "status": "active"}, {"unit_id": 25, "start_date": "2026-10-28", "end_date": "2026-10-29", "status": "active"}, {"unit_id": 29, "start_date": "2026-10-28", "end_date": "2026-11-02", "status": "active"}, {"unit_id": 33, "start_date": "2026-10-28", "end_date": "2026-10-30", "status": "active"}, {"unit_id": 38, "start_date": "2026-10-28", "end_date": "2026-10-29", "status": "active"}, {"unit_id": 3, "start_date": "2026-10-29", "end_date": "2026-11-05", "status": "active"}, {"unit_id": 8, "start_date": "2026-10-29", "end_date": "2026-10-31", "status": "active"}, {"unit_id": 21, "start_date": "2026-10-29", "end_date": "2026-10-30", "status": "active"}, {"unit_id": 22, "start_date": "2026-10-29", "end_date": "2026-10-30", "status": "active"}, {"unit_id": 35, "start_date": "2026-10-29", "end_date": "2026-10-30", "status": "active"}, {"unit_id": 36, "start_date": "2026-10-29", "end_date": "2026-10-30", "status": "active"}, {"unit_id": 38, "start_date": "2026-10-29", "end_date": "2026-11-03", "status": "active"}, {"unit_id": 9, "start_date": "2026-10-30", "end_date": "2026-10-31", "status": "active"}, {"unit_id": 16, "start_date": "2026-10-30", "end_date": "2026-11-06", "status": "active"}, {"unit_id": 18, "start_date": "2026-10-30", "end_date": "2026-10-31", "status": "active"}, {"unit_id": 19, "start_date": "2026-10-30", "end_date": "2026-10-31", "status": "active"}, {"unit_id": 25, "start_date": "2026-10-30", "end_date": "2026-11-01", "status": "active"}, {"unit_id": 31, "start_date": "2026-10-30", "end_date": "2026-11-01", "status": "active"}, {"unit_id": 5, "start_date": "2026-10-31", "end_date": "2026-11-02", "status": "active"}, {"unit_id": 10, "start_date": "2026-10-31", "end_date": "2026-11-02", "status": "active"}, {"unit_id": 13, "start_date": "2026-10-31", "end_date": "2026-11-01", "status": "active"}, {"unit_id": 14, "start_date": "2026-10-31", "end_date": "2026-11-01", "status": "active"}, {"unit_id": 15, "start_date": "2026-10-31", "end_date": "2026-11-03", "status": "active"}, {"unit_id": 21, "start_date": "2026-10-31", "end_date": "2026-11-01", "status": "active"}, {"unit_id": 30, "start_date": "2026-10-31", "end_date": "2026-11-02", "status": "active"}, {"unit_id": 37, "start_date": "2026-10-31", "end_date": "2026-11-01", "status": "active"}, {"unit_id": 2, "start_date": "2026-11-01", "end_date": "2026-11-06", "status": "active"}, {"unit_id": 4, "start_date": "2026-11-01", "end_date": "2026-11-02", "status": "active"}, {"unit_id": 33, "start_date": "2026-11-01", "end_date": "2026-11-08", "status": "active"}, {"unit_id": 1, "start_date": "2026-11-02", "end_date": "2026-11-09", "status": "active"}, {"unit_id": 34, "start_date": "2026-11-02", "end_date": "2026-11-05", "status": "active"}, {"unit_id": 35, "start_date": "2026-11-02", "end_date": "2026-11-04", "status": "active"}, {"unit_id": 5, "start_date": "2026-11-03", "end_date": "2026-11-05", "status": "active"}, {"unit_id": 6, "start_date": "2026-11-03", "end_date": "2026-11-04", "status": "active"}, {"unit_id": 7, "start_date": "2026-11-03", "end_date": "2026-11-08", "status": "active"}, {"unit_id": 9, "start_date": "2026-11-03", "end_date": "2026-11-06", "status": "active"}, {"unit_id": 24, "start_date": "2026-11-03", "end_date": "2026-11-04", "status": "active"}, {"unit_id": 27, "start_date": "2026-11-03", "end_date": "2026-11-08", "status": "active"}, {"unit_id": 6, "start_date": "2026-11-04", "end_date": "2026-11-11", "status": "active"}, {"unit_id": 10, "start_date": "2026-11-04", "end_date": "2026-11-09", "status": "active"}, {"unit_id": 13, "start_date": "2026-11-04", "end_date": "2026-11-05", "status": "active"}, {"unit_id": 25, "start_date": "2026-11-04", "end_date": "2026-11-09", "status": "active"}, {"unit_id": 22, "start_date": "2026-11-05", "end_date": "2026-11-10", "status": "active"}, {"unit_id": 28, "start_date": "2026-11-05", "end_date": "2026-11-07", "status": "active"}, {"unit_id": 32, "start_date": "2026-11-05", "end_date": "2026-11-06", "status": "active"}, {"unit_id": 14, "start_date": "2026-11-06", "end_date": "2026-11-08", "status": "active"}, {"unit_id": 17, "start_date": "2026-11-06", "end_date": "2026-11-09", "status": "active"}, {"unit_id": 19, "start_date": "2026-11-06", "end_date": "2026-11-07", "status": "active"}, {"unit_id": 38, "start_date": "2026-11-06", "end_date": "2026-11-09", "status": "active"}, {"unit_id": 8, "start_date": "2026-11-07", "end_date": "2026-11-14", "status": "active"}, {"unit_id": 9, "start_date": "2026-11-07", "end_date": "2026-11-08", "status": "active"}, {"unit_id": 15, "start_date": "2026-11-07", "end_date": "2026-11-08", "status": "active"}, {"unit_id": 19, "start_date": "2026-11-07", "end_date": "2026-11-10", "status": "active"}, {"unit_id": 4, "start_date": "2026-11-08", "end_date": "2026-11-15", "status": "active"}, {"unit_id": 11, "start_date": "2026-11-08", "end_date": "2026-11-10", "status": "active"}, {"unit_id": 12, "start_date": "2026-11-08", "end_date": "2026-11-10", "status": "active"}, {"unit_id": 21, "start_date": "2026-11-08", "end_date": "2026-11-09", "status": "active"}, {"unit_id": 26, "start_date": "2026-11-08", "end_date": "2026-11-10", "status": "active"}, {"unit_id": 7, "start_date": "2026-11-09", "end_date": "2026-11-10", "status": "active"}, {"unit_id": 15, "start_date": "2026-11-09", "end_date": "2026-11-11", "status": "active"}, {"unit_id": 21, "start_date": "2026-11-09", "end_date": "2026-11-16", "status": "active"}, {"unit_id": 30, "start_date": "2026-11-09", "end_date": "2026-11-11", "status": "active"}, {"unit_id": 38, "start_date": "2026-11-09", "end_date": "2026-11-10", "status": "active"}, {"unit_id": 3, "start_date": "2026-11-10", "end_date": "2026-11-11", "status": "active"}, {"unit_id": 7, "start_date": "2026-11-10", "end_date": "2026-11-11", "status": "active"}, {"unit_id": 12, "start_date": "2026-11-10", "end_date": "2026-11-11", "status": "active"}, {"unit_id": 19, "start_date": "2026-11-10", "end_date": "2026-11-11", "status": "active"}, {"unit_id": 27, "start_date": "2026-11-10", "end_date": "2026-11-15", "status": "active"}, {"unit_id": 31, "start_date": "2026-11-10", "end_date": "2026-11-15", "status": "active"}, {"unit_id": 14, "start_date": "2026-11-11", "end_date": "2026-11-16", "status": "active"}, {"unit_id": 22, "start_date": "2026-11-11", "end_date": "2026-11-12", "status": "active"}, {"unit_id": 28, "start_date": "2026-11-11", "end_date": "2026-11-13", "status": "active"}, {"unit_id": 30, "start_date": "2026-11-11", "end_date": "2026-11-12", "status": "active"}, {"unit_id": 37, "start_date": "2026-11-11", "end_date": "2026-11-14", "status": "active"}, {"unit_id": 38, "start_date": "2026-11-11", "end_date": "2026-11-18", "status": "active"}, {"unit_id": 1, "start_date": "2026-11-12", "end_date": "2026-11-15", "status": "active"}, {"unit_id": 10, "start_date": "2026-11-12", "end_date": "2026-11-17", "status": "active"}, {"unit_id": 18, "start_date": "2026-11-12", "end_date": "2026-11-13", "status": "active"}, {"unit_id": 23, "start_date": "2026-11-12", "end_date": "2026-11-13", "status": "active"}, {"unit_id": 5, "start_date": "2026-11-13", "end_date": "2026-11-15", "status": "active"}, {"unit_id": 15, "start_date": "2026-11-13", "end_date": "2026-11-14", "status": "active"}, {"unit_id": 17, "start_date": "2026-11-13", "end_date": "2026-11-15", "status": "active"}, {"unit_id": 22, "start_date": "2026-11-13", "end_date": "2026-11-15", "status": "active"}, {"unit_id": 8, "start_date": "2026-11-14", "end_date": "2026-11-17", "status": "active"}, {"unit_id": 18, "start_date": "2026-11-14", "end_date": "2026-11-15", "status": "active"}, {"unit_id": 19, "start_date": "2026-11-14", "end_date": "2026-11-17", "status": "active"}, {"unit_id": 20, "start_date": "2026-11-14", "end_date": "2026-11-15", "status": "active"}, {"unit_id": 32, "start_date": "2026-11-14", "end_date": "2026-11-15", "status": "active"}, {"unit_id": 35, "start_date": "2026-11-14", "end_date": "2026-11-19", "status": "active"}, {"unit_id": 5, "start_date": "2026-11-15", "end_date": "2026-11-16", "status": "active"}, {"unit_id": 23, "start_date": "2026-11-15", "end_date": "2026-11-18", "status": "active"}, {"unit_id": 31, "start_date": "2026-11-15", "end_date": "2026-11-16", "status": "active"}, {"unit_id": 12, "start_date": "2026-11-16", "end_date": "2026-11-18", "status": "active"}, {"unit_id": 21, "start_date": "2026-11-16", "end_date": "2026-11-18", "status": "active"}, {"unit_id": 25, "start_date": "2026-11-16", "end_date": "2026-11-18", "status": "active"}, {"unit_id": 1, "start_date": "2026-11-17", "end_date": "2026-11-24", "status": "active"}, {"unit_id": 2, "start_date": "2026-11-17", "end_date": "2026-11-19", "status": "active"}, {"unit_id": 3, "start_date": "2026-11-17", "end_date": "2026-11-18", "status": "active"}, {"unit_id": 18, "start_date": "2026-11-17", "end_date": "2026-11-18", "status": "active"}, {"unit_id": 3, "start_date": "2026-11-18", "end_date": "2026-11-19", "status": "active"}, {"unit_id": 17, "start_date": "2026-11-18", "end_date": "2026-11-19", "status": "active"}, {"unit_id": 22, "start_date": "2026-11-18", "end_date": "2026-11-20", "status": "active"}, {"unit_id": 26, "start_date": "2026-11-18", "end_date": "2026-11-20", "status": "active"}, {"unit_id": 29, "start_date": "2026-11-18", "end_date": "2026-11-19", "status": "active"}, {"unit_id": 38, "start_date": "2026-11-18", "end_date": "2026-11-23", "status": "active"}, {"unit_id": 4, "start_date": "2026-11-19", "end_date": "2026-11-24", "status": "active"}, {"unit_id": 9, "start_date": "2026-11-19", "end_date": "2026-11-20", "status": "active"}, {"unit_id": 14, "start_date": "2026-11-19", "end_date": "2026-11-20", "status": "active"}, {"unit_id": 18, "start_date": "2026-11-19", "end_date": "2026-11-21", "status": "active"}, {"unit_id": 20, "start_date": "2026-11-19", "end_date": "2026-11-24", "status": "active"}, {"unit_id": 21, "start_date": "2026-11-19", "end_date": "2026-11-24", "status": "active"}, {"unit_id": 37, "start_date": "2026-11-19", "end_date": "2026-11-21", "status": "active"}, {"unit_id": 9, "start_date": "2026-11-20", "end_date": "2026-11-21", "status": "active"}, {"unit_id": 27, "start_date": "2026-11-20", "end_date": "2026-11-27", "status": "active"}, {"unit_id": 29, "start_date": "2026-11-20", "end_date": "2026-11-21", "status": "active"}, {"unit_id": 32, "start_date": "2026-11-20", "end_date": "2026-11-25", "status": "active"}, {"unit_id": 2, "start_date": "2026-11-21", "end_date": "2026-11-22", "status": "active"}, {"unit_id": 13, "start_date": "2026-11-21", "end_date": "2026-11-24", "status": "active"}, {"unit_id": 15, "start_date": "2026-11-21", "end_date": "2026-11-24", "status": "active"}, {"unit_id": 18, "start_date": "2026-11-21", "end_date": "2026-11-26", "status": "active"}, {"unit_id": 19, "start_date": "2026-11-21", "end_date": "2026-11-22", "status": "active"}, {"unit_id": 30, "start_date": "2026-11-21", "end_date": "2026-11-24", "status": "active"}, {"unit_id": 7, "start_date": "2026-11-22", "end_date": "2026-11-24", "status": "active"}, {"unit_id": 9, "start_date": "2026-11-22", "end_date": "2026-11-29", "status": "active"}, {"unit_id": 35, "start_date": "2026-11-22", "end_date": "2026-11-27", "status": "active"}, {"unit_id": 2, "start_date": "2026-11-23", "end_date": "2026-11-24", "status": "active"}, {"unit_id": 6, "start_date": "2026-11-23", "end_date": "2026-11-25", "status": "active"}, {"unit_id": 12, "start_date": "2026-11-23", "end_date": "2026-11-24", "status": "active"}, {"unit_id": 28, "start_date": "2026-11-23", "end_date": "2026-11-24", "status": "active"}, {"unit_id": 29, "start_date": "2026-11-23", "end_date": "2026-11-24", "status": "active"}, {"unit_id": 34, "start_date": "2026-11-23", "end_date": "2026-11-25", "status": "active"}, {"unit_id": 37, "start_date": "2026-11-23", "end_date": "2026-11-24", "status": "active"}, {"unit_id": 5, "start_date": "2026-11-24", "end_date": "2026-11-26", "status": "active"}, {"unit_id": 10, "start_date": "2026-11-24", "end_date": "2026-11-25", "status": "active"}, {"unit_id": 15, "start_date": "2026-11-24", "end_date": "2026-11-26", "status": "active"}, {"unit_id": 20, "start_date": "2026-11-24", "end_date": "2026-12-01", "status": "active"}, {"unit_id": 21, "start_date": "2026-11-24", "end_date": "2026-11-25", "status": "active"}, {"unit_id": 30, "start_date": "2026-11-24", "end_date": "2026-12-01", "status": "active"}, {"unit_id": 31, "start_date": "2026-11-24", "end_date": "2026-11-25", "status": "active"}, {"unit_id": 33, "start_date": "2026-11-24", "end_date": "2026-11-26", "status": "active"}, {"unit_id": 36, "start_date": "2026-11-24", "end_date": "2026-12-01", "status": "active"}, {"unit_id": 4, "start_date": "2026-11-25", "end_date": "2026-11-27", "status": "active"}, {"unit_id": 34, "start_date": "2026-11-25", "end_date": "2026-11-26", "status": "active"}, {"unit_id": 6, "start_date": "2026-11-26", "end_date": "2026-11-27", "status": "active"}, {"unit_id": 14, "start_date": "2026-11-26", "end_date": "2026-11-28", "status": "active"}, {"unit_id": 15, "start_date": "2026-11-26", "end_date": "2026-11-28", "status": "active"}, {"unit_id": 16, "start_date": "2026-11-26", "end_date": "2026-11-27", "status": "active"}, {"unit_id": 29, "start_date": "2026-11-26", "end_date": "2026-11-27", "status": "active"}, {"unit_id": 38, "start_date": "2026-11-26", "end_date": "2026-11-29", "status": "active"}, {"unit_id": 2, "start_date": "2026-11-27", "end_date": "2026-12-04", "status": "active"}, {"unit_id": 3, "start_date": "2026-11-27", "end_date": "2026-11-30", "status": "active"}, {"unit_id": 10, "start_date": "2026-11-27", "end_date": "2026-11-30", "status": "active"}, {"unit_id": 11, "start_date": "2026-11-27", "end_date": "2026-11-29", "status": "active"}, {"unit_id": 13, "start_date": "2026-11-27", "end_date": "2026-11-29", "status": "active"}, {"unit_id": 28, "start_date": "2026-11-27", "end_date": "2026-11-29", "status": "active"}, {"unit_id": 34, "start_date": "2026-11-27", "end_date": "2026-11-28", "status": "active"}, {"unit_id": 16, "start_date": "2026-11-28", "end_date": "2026-11-29", "status": "active"}, {"unit_id": 33, "start_date": "2026-11-28", "end_date": "2026-11-29", "status": "active"}, {"unit_id": 8, "start_date": "2026-11-29", "end_date": "2026-12-01", "status": "active"}, {"unit_id": 11, "start_date": "2026-11-29", "end_date": "2026-12-02", "status": "active"}, {"unit_id": 16, "start_date": "2026-11-29", "end_date": "2026-12-04", "status": "active"}, {"unit_id": 17, "start_date": "2026-11-29", "end_date": "2026-11-30", "status": "active"}, {"unit_id": 25, "start_date": "2026-11-29", "end_date": "2026-12-02", "status": "active"}, {"unit_id": 27, "start_date": "2026-11-29", "end_date": "2026-11-30", "status": "active"}, {"unit_id": 35, "start_date": "2026-11-29", "end_date": "2026-11-30", "status": "active"}, {"unit_id": 1, "start_date": "2026-11-30", "end_date": "2026-12-01", "status": "active"}, {"unit_id": 3, "start_date": "2026-11-30", "end_date": "2026-12-05", "status": "active"}, {"unit_id": 7, "start_date": "2026-11-30", "end_date": "2026-12-05", "status": "active"}, {"unit_id": 32, "start_date": "2026-11-30", "end_date": "2026-12-01", "status": "active"}, {"unit_id": 19, "start_date": "2026-12-01", "end_date": "2026-12-02", "status": "active"}, {"unit_id": 26, "start_date": "2026-12-01", "end_date": "2026-12-06", "status": "active"}, {"unit_id": 31, "start_date": "2026-12-01", "end_date": "2026-12-02", "status": "active"}, {"unit_id": 38, "start_date": "2026-12-01", "end_date": "2026-12-02", "status": "active"}, {"unit_id": 23, "start_date": "2026-12-02", "end_date": "2026-12-09", "status": "active"}, {"unit_id": 30, "start_date": "2026-12-02", "end_date": "2026-12-07", "status": "active"}, {"unit_id": 11, "start_date": "2026-12-03", "end_date": "2026-12-04", "status": "active"}, {"unit_id": 14, "start_date": "2026-12-03", "end_date": "2026-12-10", "status": "active"}, {"unit_id": 19, "start_date": "2026-12-03", "end_date": "2026-12-10", "status": "active"}, {"unit_id": 31, "start_date": "2026-12-03", "end_date": "2026-12-06", "status": "active"}, {"unit_id": 36, "start_date": "2026-12-03", "end_date": "2026-12-04", "status": "active"}, {"unit_id": 4, "start_date": "2026-12-04", "end_date": "2026-12-11", "status": "active"}, {"unit_id": 5, "start_date": "2026-12-04", "end_date": "2026-12-05", "status": "active"}, {"unit_id": 11, "start_date": "2026-12-04", "end_date": "2026-12-05", "status": "active"}, {"unit_id": 13, "start_date": "2026-12-04", "end_date": "2026-12-05", "status": "active"}, {"unit_id": 16, "start_date": "2026-12-04", "end_date": "2026-12-07", "status": "active"}, {"unit_id": 21, "start_date": "2026-12-04", "end_date": "2026-12-07", "status": "active"}, {"unit_id": 25, "start_date": "2026-12-04", "end_date": "2026-12-11", "status": "active"}, {"unit_id": 29, "start_date": "2026-12-04", "end_date": "2026-12-11", "status": "active"}, {"unit_id": 32, "start_date": "2026-12-04", "end_date": "2026-12-06", "status": "active"}, {"unit_id": 6, "start_date": "2026-12-05", "end_date": "2026-12-07", "status": "active"}, {"unit_id": 12, "start_date": "2026-12-05", "end_date": "2026-12-12", "status": "active"}, {"unit_id": 15, "start_date": "2026-12-05", "end_date": "2026-12-06", "status": "active"}, {"unit_id": 38, "start_date": "2026-12-05", "end_date": "2026-12-07", "status": "active"}, {"unit_id": 1, "start_date": "2026-12-06", "end_date": "2026-12-11", "status": "active"}, {"unit_id": 22, "start_date": "2026-12-06", "end_date": "2026-12-07", "status": "active"}, {"unit_id": 26, "start_date": "2026-12-06", "end_date": "2026-12-08", "status": "active"}, {"unit_id": 31, "start_date": "2026-12-06", "end_date": "2026-12-11", "status": "active"}, {"unit_id": 34, "start_date": "2026-12-06", "end_date": "2026-12-09", "status": "active"}, {"unit_id": 2, "start_date": "2026-12-07", "end_date": "2026-12-09", "status": "active"}, {"unit_id": 6, "start_date": "2026-12-07", "end_date": "2026-12-08", "status": "active"}, {"unit_id": 11, "start_date": "2026-12-07", "end_date": "2026-12-08", "status": "active"}, {"unit_id": 16, "start_date": "2026-12-07", "end_date": "2026-12-09", "status": "active"}, {"unit_id": 18, "start_date": "2026-12-07", "end_date": "2026-12-09", "status": "active"}, {"unit_id": 33, "start_date": "2026-12-07", "end_date": "2026-12-14", "status": "active"}, {"unit_id": 3, "start_date": "2026-12-08", "end_date": "2026-12-10", "status": "active"}, {"unit_id": 10, "start_date": "2026-12-08", "end_date": "2026-12-10", "status": "active"}, {"unit_id": 22, "start_date": "2026-12-08", "end_date": "2026-12-09", "status": "active"}, {"unit_id": 36, "start_date": "2026-12-08", "end_date": "2026-12-09", "status": "active"}, {"unit_id": 37, "start_date": "2026-12-08", "end_date": "2026-12-13", "status": "active"}, {"unit_id": 18, "start_date": "2026-12-10", "end_date": "2026-12-15", "status": "active"}, {"unit_id": 19, "start_date": "2026-12-10", "end_date": "2026-12-12", "status": "active"}, {"unit_id": 21, "start_date": "2026-12-10", "end_date": "2026-12-13", "status": "active"}, {"unit_id": 22, "start_date": "2026-12-10", "end_date": "2026-12-12", "status": "active"}, {"unit_id": 24, "start_date": "2026-12-10", "end_date": "2026-12-11", "status": "active"}, {"unit_id": 34, "start_date": "2026-12-10", "end_date": "2026-12-17", "status": "active"}, {"unit_id": 1, "start_date": "2026-12-11", "end_date": "2026-12-14", "status": "active"}, {"unit_id": 3, "start_date": "2026-12-11", "end_date": "2026-12-14", "status": "active"}, {"unit_id": 5, "start_date": "2026-12-11", "end_date": "2026-12-13", "status": "active"}, {"unit_id": 27, "start_date": "2026-12-11", "end_date": "2026-12-12", "status": "active"}, {"unit_id": 29, "start_date": "2026-12-11", "end_date": "2026-12-12", "status": "active"}, {"unit_id": 31, "start_date": "2026-12-11", "end_date": "2026-12-12", "status": "active"}, {"unit_id": 2, "start_date": "2026-12-12", "end_date": "2026-12-19", "status": "active"}, {"unit_id": 6, "start_date": "2026-12-12", "end_date": "2026-12-15", "status": "active"}, {"unit_id": 11, "start_date": "2026-12-12", "end_date": "2026-12-19", "status": "active"}, {"unit_id": 23, "start_date": "2026-12-12", "end_date": "2026-12-17", "status": "active"}, {"unit_id": 26, "start_date": "2026-12-12", "end_date": "2026-12-13", "status": "active"}, {"unit_id": 32, "start_date": "2026-12-12", "end_date": "2026-12-13", "status": "active"}, {"unit_id": 10, "start_date": "2026-12-13", "end_date": "2026-12-18", "status": "active"}, {"unit_id": 37, "start_date": "2026-12-13", "end_date": "2026-12-16", "status": "active"}, {"unit_id": 14, "start_date": "2026-12-14", "end_date": "2026-12-17", "status": "active"}, {"unit_id": 21, "start_date": "2026-12-14", "end_date": "2026-12-21", "status": "active"}, {"unit_id": 22, "start_date": "2026-12-14", "end_date": "2026-12-16", "status": "active"}, {"unit_id": 15, "start_date": "2026-12-15", "end_date": "2026-12-17", "status": "active"}, {"unit_id": 29, "start_date": "2026-12-15", "end_date": "2026-12-17", "status": "active"}, {"unit_id": 4, "start_date": "2026-12-16", "end_date": "2026-12-17", "status": "active"}, {"unit_id": 13, "start_date": "2026-12-16", "end_date": "2026-12-18", "status": "active"}, {"unit_id": 27, "start_date": "2026-12-16", "end_date": "2026-12-23", "status": "active"}, {"unit_id": 28, "start_date": "2026-12-16", "end_date": "2026-12-17", "status": "active"}, {"unit_id": 33, "start_date": "2026-12-16", "end_date": "2026-12-17", "status": "active"}, {"unit_id": 35, "start_date": "2026-12-16", "end_date": "2026-12-18", "status": "active"}, {"unit_id": 1, "start_date": "2026-12-17", "end_date": "2026-12-19", "status": "active"}, {"unit_id": 6, "start_date": "2026-12-17", "end_date": "2026-12-24", "status": "active"}, {"unit_id": 24, "start_date": "2026-12-17", "end_date": "2026-12-24", "status": "active"}, {"unit_id": 3, "start_date": "2026-12-18", "end_date": "2026-12-21", "status": "active"}, {"unit_id": 5, "start_date": "2026-12-18", "end_date": "2026-12-19", "status": "active"}, {"unit_id": 16, "start_date": "2026-12-18", "end_date": "2026-12-19", "status": "active"}, {"unit_id": 33, "start_date": "2026-12-18", "end_date": "2026-12-21", "status": "active"}, {"unit_id": 38, "start_date": "2026-12-18", "end_date": "2026-12-25", "status": "active"}, {"unit_id": 4, "start_date": "2026-12-19", "end_date": "2026-12-22", "status": "active"}, {"unit_id": 19, "start_date": "2026-12-19", "end_date": "2026-12-20", "status": "active"}, {"unit_id": 23, "start_date": "2026-12-19", "end_date": "2026-12-21", "status": "active"}, {"unit_id": 26, "start_date": "2026-12-19", "end_date": "2026-12-20", "status": "active"}, {"unit_id": 28, "start_date": "2026-12-19", "end_date": "2026-12-21", "status": "active"}, {"unit_id": 36, "start_date": "2026-12-19", "end_date": "2026-12-20", "status": "active"}, {"unit_id": 14, "start_date": "2026-12-20", "end_date": "2026-12-21", "status": "active"}, {"unit_id": 15, "start_date": "2026-12-20", "end_date": "2026-12-27", "status": "active"}, {"unit_id": 22, "start_date": "2026-12-20", "end_date": "2026-12-27", "status": "active"}, {"unit_id": 36, "start_date": "2026-12-20", "end_date": "2026-12-21", "status": "active"}, {"unit_id": 5, "start_date": "2026-12-21", "end_date": "2026-12-24", "status": "active"}, {"unit_id": 8, "start_date": "2026-12-21", "end_date": "2026-12-22", "status": "active"}, {"unit_id": 10, "start_date": "2026-12-21", "end_date": "2026-12-26", "status": "active"}, {"unit_id": 30, "start_date": "2026-12-21", "end_date": "2026-12-26", "status": "active"}, {"unit_id": 31, "start_date": "2026-12-21", "end_date": "2026-12-23", "status": "active"}, {"unit_id": 4, "start_date": "2026-12-22", "end_date": "2026-12-23", "status": "active"}, {"unit_id": 8, "start_date": "2026-12-22", "end_date": "2026-12-24", "status": "active"}, {"unit_id": 34, "start_date": "2026-12-22", "end_date": "2026-12-23", "status": "active"}, {"unit_id": 11, "start_date": "2026-12-23", "end_date": "2026-12-24", "status": "active"}, {"unit_id": 17, "start_date": "2026-12-23", "end_date": "2026-12-24", "status": "active"}, {"unit_id": 4, "start_date": "2026-12-24", "end_date": "2026-12-25", "status": "active"}, {"unit_id": 17, "start_date": "2026-12-24", "end_date": "2026-12-29", "status": "active"}, {"unit_id": 19, "start_date": "2026-12-24", "end_date": "2026-12-26", "status": "active"}, {"unit_id": 20, "start_date": "2026-12-24", "end_date": "2026-12-26", "status": "active"}, {"unit_id": 31, "start_date": "2026-12-24", "end_date": "2026-12-26", "status": "active"}, {"unit_id": 34, "start_date": "2026-12-24", "end_date": "2026-12-25", "status": "active"}, {"unit_id": 35, "start_date": "2026-12-24", "end_date": "2026-12-29", "status": "active"}, {"unit_id": 2, "start_date": "2026-12-25", "end_date": "2026-12-26", "status": "active"}, {"unit_id": 3, "start_date": "2026-12-25", "end_date": "2026-12-26", "status": "active"}, {"unit_id": 24, "start_date": "2026-12-25", "end_date": "2026-12-27", "status": "active"}, {"unit_id": 26, "start_date": "2026-12-25", "end_date": "2026-12-26", "status": "active"}, {"unit_id": 29, "start_date": "2026-12-25", "end_date": "2026-12-27", "status": "active"}, {"unit_id": 38, "start_date": "2026-12-25", "end_date": "2026-12-30", "status": "active"}, {"unit_id": 1, "start_date": "2026-12-26", "end_date": "2026-12-27", "status": "active"}, {"unit_id": 14, "start_date": "2026-12-26", "end_date": "2026-12-28", "status": "active"}, {"unit_id": 28, "start_date": "2026-12-26", "end_date": "2026-12-27", "status": "active"}, {"unit_id": 3, "start_date": "2026-12-27", "end_date": "2026-12-28", "status": "active"}, {"unit_id": 4, "start_date": "2026-12-27", "end_date": "2026-12-30", "status": "active"}, {"unit_id": 6, "start_date": "2026-12-27", "end_date": "2026-12-29", "status": "active"}, {"unit_id": 7, "start_date": "2026-12-27", "end_date": "2026-12-30", "status": "active"}, {"unit_id": 3, "start_date": "2026-12-28", "end_date": "2026-12-30", "status": "active"}, {"unit_id": 14, "start_date": "2026-12-28", "end_date": "2026-12-29", "status": "active"}, {"unit_id": 19, "start_date": "2026-12-28", "end_date": "2026-12-29", "status": "active"}, {"unit_id": 22, "start_date": "2026-12-28", "end_date": "2026-12-30", "status": "active"}, {"unit_id": 26, "start_date": "2026-12-28", "end_date": "2026-12-29", "status": "active"}, {"unit_id": 27, "start_date": "2026-12-28", "end_date": "2026-12-30", "status": "active"}, {"unit_id": 13, "start_date": "2026-12-29", "end_date": "2026-12-30", "status": "active"}, {"unit_id": 15, "start_date": "2026-12-29", "end_date": "2027-01-03", "status": "active"}, {"unit_id": 21, "start_date": "2026-12-29", "end_date": "2027-01-03", "status": "active"}, {"unit_id": 4, "start_date": "2026-12-30", "end_date": "2027-01-06", "status": "active"}, {"unit_id": 23, "start_date": "2026-12-30", "end_date": "2026-12-31", "status": "active"}, {"unit_id": 30, "start_date": "2026-12-30", "end_date": "2027-01-01", "status": "active"}, {"unit_id": 37, "start_date": "2026-12-30", "end_date": "2026-12-31", "status": "active"}, {"unit_id": 38, "start_date": "2026-12-30", "end_date": "2026-12-31", "status": "active"}, {"unit_id": 5, "start_date": "2026-12-31", "end_date": "2027-01-03", "status": "active"}, {"unit_id": 25, "start_date": "2026-12-31", "end_date": "2027-01-07", "status": "active"}, {"unit_id": 32, "start_date": "2026-12-31", "end_date": "2027-01-05", "status": "active"}, {"unit_id": 9, "start_date": "2027-01-01", "end_date": "2027-01-03", "status": "active"}, {"unit_id": 14, "start_date": "2027-01-01", "end_date": "2027-01-03", "status": "active"}, {"unit_id": 18, "start_date": "2027-01-01", "end_date": "2027-01-02", "status": "active"}, {"unit_id": 36, "start_date": "2027-01-01", "end_date": "2027-01-02", "status": "active"}, {"unit_id": 2, "start_date": "2027-01-02", "end_date": "2027-01-07", "status": "active"}, {"unit_id": 3, "start_date": "2027-01-02", "end_date": "2027-01-07", "status": "active"}, {"unit_id": 6, "start_date": "2027-01-02", "end_date": "2027-01-09", "status": "active"}, {"unit_id": 23, "start_date": "2027-01-02", "end_date": "2027-01-04", "status": "active"}, {"unit_id": 31, "start_date": "2027-01-02", "end_date": "2027-01-03", "status": "active"}, {"unit_id": 33, "start_date": "2027-01-02", "end_date": "2027-01-09", "status": "active"}, {"unit_id": 34, "start_date": "2027-01-02", "end_date": "2027-01-03", "status": "active"}, {"unit_id": 5, "start_date": "2027-01-03", "end_date": "2027-01-04", "status": "active"}, {"unit_id": 8, "start_date": "2027-01-03", "end_date": "2027-01-04", "status": "active"}, {"unit_id": 14, "start_date": "2027-01-03", "end_date": "2027-01-04", "status": "active"}, {"unit_id": 16, "start_date": "2027-01-03", "end_date": "2027-01-04", "status": "active"}, {"unit_id": 21, "start_date": "2027-01-03", "end_date": "2027-01-08", "status": "active"}, {"unit_id": 31, "start_date": "2027-01-03", "end_date": "2027-01-10", "status": "active"}, {"unit_id": 13, "start_date": "2027-01-04", "end_date": "2027-01-05", "status": "active"}, {"unit_id": 29, "start_date": "2027-01-04", "end_date": "2027-01-11", "status": "active"}, {"unit_id": 34, "start_date": "2027-01-05", "end_date": "2027-01-12", "status": "active"}, {"unit_id": 38, "start_date": "2027-01-05", "end_date": "2027-01-12", "status": "active"}, {"unit_id": 7, "start_date": "2027-01-06", "end_date": "2027-01-09", "status": "active"}, {"unit_id": 10, "start_date": "2027-01-06", "end_date": "2027-01-08", "status": "active"}, {"unit_id": 15, "start_date": "2027-01-06", "end_date": "2027-01-07", "status": "active"}, {"unit_id": 16, "start_date": "2027-01-06", "end_date": "2027-01-07", "status": "active"}, {"unit_id": 36, "start_date": "2027-01-06", "end_date": "2027-01-11", "status": "active"}]};</script>
+<script>
+(function () {
+  const DEMO = !!window.__GUEST_DEMO__;
+  const $ = (s) => document.querySelector(s);
+  const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+
+  function todayISO() {
+    if (DEMO && window.__guest && window.__guest.beach.today) return window.__guest.beach.today;
+    const d = new Date();
+    return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  }
+  function addDays(iso, n) {
+    const d = new Date(iso + 'T12:00:00');
+    d.setDate(d.getDate() + n);
+    return d.toISOString().slice(0, 10);
+  }
+  function fmtDate(iso) {
+    const d = new Date(iso + 'T12:00:00');
+    return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+  }
+  function money(n) { return Number(n).toLocaleString('en-US') + ' ج.م'; }
+  function arCount(n, one, two, few) {
+    if (n === 1) return one;
+    if (n === 2) return two;
+    if (n >= 3 && n <= 10) return few;
+    return one;
+  }
+
+  const S = {
+    beach: null,
+    from: todayISO(),
+    days: 1,
+    guests: 2,
+    units: [],
+    chosen: null,
+    loading: false,
+  };
+
+  /* ---------------------------------------------------------------- data */
+
+  async function getBeach() {
+    if (DEMO) return window.__guest.beach;
+    const r = await fetch('/api/public/beach');
+    if (!r.ok) throw new Error('مش قادرين نجيب بيانات الشاطئ.');
+    const d = await r.json();
+    return d.beach || d;
+  }
+
+  async function getAvailability(from, days) {
+    if (DEMO) {
+      const g = window.__guest;
+      const to = addDays(from, days);
+      const busy = new Set(
+        g.bookings.filter((b) => b.status === 'active' && b.start_date < to && from < b.end_date).map((b) => b.unit_id)
+      );
+      const units = g.units.map((u) => Object.assign({}, u, { available: !busy.has(u.id) }));
+      return { from: from, to: to, days: days, units: units,
+               available: units.filter((u) => u.available).length, total: units.length };
+    }
+    const r = await fetch('/api/public/availability?from=' + encodeURIComponent(from) + '&days=' + days);
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || 'مش قادرين نجيب المتاح.');
+    return data;
+  }
+
+  async function postBooking(payload) {
+    if (DEMO) {
+      const g = window.__guest;
+      const to = addDays(payload.from, payload.days);
+      const clash = g.bookings.some(
+        (b) => b.unit_id === payload.unit_id && b.status === 'active' && b.start_date < to && payload.from < b.end_date
+      );
+      if (clash) throw new Error('الوحدة اتحجزت في التواريخ دي قبل كده. اختار وحدة تانية.');
+      const unit = g.units.find((u) => u.id === payload.unit_id);
+      const total = unit.price * payload.days;
+      const pct = g.beach.deposit_percent;
+      const deposit = Math.round((total * pct) / 100);
+      const id = 9000 + g.bookings.length;
+      g.bookings.push({ unit_id: unit.id, start_date: payload.from, end_date: to, status: 'active' });
+      return { booking: { id: id, ref: 'B' + String(id).padStart(5, '0'), unit_code: unit.code,
+        zone: unit.zone, type_label: unit.type_label, from: payload.from, to: to, days: payload.days,
+        guests: payload.guests, total: total, deposit: deposit, balance: total - deposit,
+        deposit_percent: pct, guest_name: payload.name } };
+    }
+    const r = await fetch('/api/public/bookings', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || 'الحجز ماحصلش. جرب تاني.');
+    return data;
+  }
+
+  /* ------------------------------------------------------------- render */
+
+  function renderHeader() {
+    if (!S.beach) return;
+    $('#beach-name').textContent = S.beach.name || 'احجز مكانك';
+    $('#beach-city').textContent = S.beach.city || '';
+    document.title = 'احجز مكانك على ' + (S.beach.name || 'البحر');
+  }
+
+  function renderDates() {
+    $('#from').value = S.from;
+    $('#from').min = todayISO();
+    $('#days-val').textContent = S.days;
+    $('#days-word').textContent = arCount(S.days, 'يوم', 'يومين', 'أيام');
+    $('#guests-val').textContent = S.guests;
+    $('#guests-word').textContent = arCount(S.guests, 'فرد', 'فردين', 'أفراد');
+    $('#days-minus').disabled = S.days <= 1;
+    $('#guests-minus').disabled = S.guests <= 1;
+    const to = addDays(S.from, S.days);
+    const nights = S.days === 1 ? 'ليلة' : S.days === 2 ? 'ليلتين' : S.days + ' ليالي';
+    $('#range-hint').textContent = fmtDate(S.from) + ' ← ' + fmtDate(to) + ' · ' + nights;
+  }
+
+  function renderUnits(data) {
+    const zones = [];
+    data.units.forEach((u) => {
+      let z = zones.find((x) => x.name === u.zone);
+      if (!z) { z = { name: u.zone, units: [] }; zones.push(z); }
+      z.units.push(u);
+    });
+    const free = data.available;
+    $('#free-count').textContent = free ? free + ' من ' + data.total + ' متاح' : 'كله محجوز';
+    $('#free-count').classList.toggle('dim', !free);
+
+    if (!zones.length) { $('#zones').innerHTML = '<p class="hint">مفيش وحدات متاحة للتواريخ دي.</p>'; return; }
+    $('#zones').innerHTML = zones.map((z) => {
+      const items = z.units.map((u) => {
+        const tooSmall = u.capacity < S.guests;
+        const blocked = !u.available || tooSmall;
+        const cls = 'unit' + (blocked ? ' taken' : '') + (S.chosen && S.chosen.id === u.id ? ' on' : '');
+        const tag = !u.available ? '<span class="tag">محجوز</span>'
+          : tooSmall ? '<span class="tag">لـ ' + u.capacity + ' أفراد</span>' : '';
+        return '<button type="button" class="' + cls + '" data-unit="' + u.id + '"' + (blocked ? ' disabled' : '') + '>' +
+          tag + '<div class="code">' + u.code + '</div>' +
+          '<div class="meta">' + u.type_label + ' · ' + arCount(u.capacity, 'فرد', 'فردين', 'أفراد') + '</div>' +
+          '<div class="price num">' + money(u.price) + ' <span>/ يوم</span></div></button>';
+      }).join('');
+      return '<div class="zone"><h3>' + z.name + '<span class="ln"></span></h3><div class="units">' + items + '</div></div>';
+    }).join('');
+  }
+
+  function renderBar() {
+    const barBtn = $('#bar-btn');
+    const cta = $('#cta');
+    if (!S.chosen) {
+      $('#bar-total').textContent = '—';
+      $('#bar-sub').textContent = 'مفيش مكان مختار';
+      barBtn.disabled = true; cta.disabled = true; cta.textContent = 'اختار مكان الأول';
+      return;
+    }
+    const total = S.chosen.price * S.days;
+    $('#bar-total').textContent = money(total);
+    $('#bar-sub').textContent = S.chosen.code + ' · ' + money(S.chosen.price) + ' × ' + arCount(S.days, 'يوم', 'يومين', 'أيام');
+    barBtn.disabled = false; cta.disabled = false; cta.textContent = 'كمّل الحجز';
+  }
+
+  async function refresh() {
+    if (S.loading) return;
+    S.loading = true;
+    try {
+      const data = await getAvailability(S.from, S.days);
+      S.units = data.units;
+      if (S.chosen) {
+        const still = data.units.find((u) => u.id === S.chosen.id && u.available && u.capacity >= S.guests);
+        S.chosen = still || null;
+      }
+      renderUnits(data);
+      renderBar();
+    } catch (e) {
+      $('#zones').innerHTML = '<p class="hint">' + e.message + '</p>';
+    } finally {
+      S.loading = false;
+    }
+  }
+
+  /* -------------------------------------------------------------- sheet */
+
+  function openSheet() {
+    const total = S.chosen.price * S.days;
+    const pct = (S.beach && S.beach.deposit_percent) || 30;
+    const dep = Math.round((total * pct) / 100);
+    $('#sheet-sub').textContent = fmtDate(S.from) + ' ← ' + fmtDate(addDays(S.from, S.days));
+    $('#sheet-lines').innerHTML =
+      line('المكان', S.chosen.code + ' · ' + S.chosen.type_label + ' · ' + S.chosen.zone) +
+      line('المدة', arCount(S.days, 'يوم', 'يومين', S.days + ' أيام')) +
+      line('عدد الأفراد', String(S.guests)) +
+      line('سعر اليوم', money(S.chosen.price)) +
+      '<div class="sumline total"><span>الإجمالي</span><b class="num">' + money(total) + '</b></div>' +
+      '<div class="sumline dep"><span>العربون (' + pct + '%)</span><b class="num">' + money(dep) + '</b></div>' +
+      '<div class="sumline bal"><span>الباقي عند الوصول</span><b class="num">' + money(total - dep) + '</b></div>';
+    $('#sheet-err').classList.remove('on');
+    $('#sheet').classList.add('open');
+  }
+  function line(k, v) {
+    return '<div class="sumline"><span>' + k + '</span><b>' + v + '</b></div>';
+  }
+
+  function showDone(b) {
+    const pct = b.deposit_percent;
+    $('#main').innerHTML =
+      '<div class="done">' +
+      '<div class="tick">✓</div>' +
+      '<h2>طلبك وصل</h2>' +
+      '<p>المالك هيشوف الحجز وهيتواصل معاك على ' + $('#gphone').value + ' عشان يأكد ويستلم العربون.</p>' +
+      '<div class="ref num">' + b.ref + '</div>' +
+      '<div class="card">' +
+      line('المكان', b.unit_code + ' · ' + b.type_label + ' · ' + b.zone) +
+      line('من', fmtDate(b.from)) + line('إلى', fmtDate(b.to)) +
+      line('عدد الأفراد', String(b.guests)) +
+      '<div class="sumline total"><span>الإجمالي</span><b class="num">' + money(b.total) + '</b></div>' +
+      '<div class="sumline dep"><span>العربون (' + pct + '%)</span><b class="num">' + money(b.deposit) + '</b></div>' +
+      '<div class="sumline bal"><span>الباقي عند الوصول</span><b class="num">' + money(b.balance) + '</b></div>' +
+      '</div>' +
+      '<p class="hint" style="margin-top:16px">الحجز محجوز باسمك لحد ما المالك يتواصل معاك. لو غيّرت رأيك، كلمه وهو هيلغيه.</p>' +
+      '</div>';
+    document.querySelector('.bar').style.display = 'none';
+    window.scrollTo(0, 0);
+  }
+
+  async function submit() {
+    const name = $('#gname').value.trim();
+    const phone = $('#gphone').value.replace(/\s|-/g, '');
+    const err = $('#sheet-err');
+    const fail = (m) => { err.textContent = m; err.classList.add('on'); return; };
+    if (name.length < 3) return fail('اكتب اسمك.');
+    if (!/^01\d{9}$/.test(phone)) return fail('رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 01.');
+    if (!S.chosen) return fail('اختار مكان الأول.');
+    const btn = $('#confirm');
+    btn.disabled = true; btn.textContent = 'بنجهز…';
+    try {
+      const data = await postBooking({ unit_id: S.chosen.id, from: S.from, days: S.days, guests: S.guests, name: name, phone: phone });
+      $('#sheet').classList.remove('open');
+      showDone(data.booking);
+    } catch (e) {
+      fail(e.message);
+      btn.disabled = false; btn.textContent = 'ابعت طلب الحجز';
+    }
+  }
+
+  /* --------------------------------------------------------------- wire */
+
+  function wire() {
+    $('#from').addEventListener('change', () => {
+      const v = $('#from').value || todayISO();
+      S.from = v < todayISO() ? todayISO() : v;
+      S.chosen = null; renderDates(); refresh();
+    });
+    const step = (key, d, min, max) => {
+      S[key] = Math.max(min, Math.min(max, S[key] + d));
+      if (key === 'guests') S.chosen = S.chosen && S.chosen.capacity >= S.guests ? S.chosen : null;
+      renderDates(); refresh();
+    };
+    $('#days-plus').addEventListener('click', () => step('days', 1, 1, 30));
+    $('#days-minus').addEventListener('click', () => step('days', -1, 1, 30));
+    $('#guests-plus').addEventListener('click', () => step('guests', 1, 1, 12));
+    $('#guests-minus').addEventListener('click', () => step('guests', -1, 1, 12));
+    $('#zones').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-unit]');
+      if (!b || b.disabled) return;
+      const u = S.units.find((x) => String(x.id) === b.getAttribute('data-unit'));
+      S.chosen = u;
+      document.querySelectorAll('.unit.on').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on');
+      renderBar();
+    });
+    $('#bar-btn').addEventListener('click', openSheet);
+    $('#cta').addEventListener('click', openSheet);
+    $('#cancel').addEventListener('click', () => $('#sheet').classList.remove('open'));
+    $('#confirm').addEventListener('click', submit);
+    $('#sheet').addEventListener('click', (e) => { if (e.target.id === 'sheet') $('#sheet').classList.remove('open'); });
+  }
+
+  async function boot() {
+    try {
+      S.beach = await getBeach();
+      if (S.beach && S.beach.today) S.from = S.beach.today;
+    } catch (e) { /* keep defaults */ }
+    renderHeader(); renderDates(); wire(); refresh();
+  }
+  boot();
+})();
+
+</script>
+
+</body>
+</html>
