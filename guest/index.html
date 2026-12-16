@@ -81,7 +81,7 @@ main{padding:0 14px 8px;margin-top:-52px;position:relative}
 .dp-nav{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;
   display:grid;place-items:center;color:var(--ink-2);font-size:15px;line-height:1;cursor:pointer}
 .dp-week{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:5px}
-.dp-week span{text-align:center;font-size:10px;color:var(--ink-3)}
+.dp-week span{text-align:center;font-size:9.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
 .dp-day{aspect-ratio:1;border:1px solid transparent;background:none;border-radius:10px;
   font:inherit;font-size:12.5px;color:var(--ink);cursor:pointer}
@@ -226,7 +226,6 @@ input:focus{outline:none;border-color:var(--sea-600);box-shadow:0 0 0 4px rgba(2
             <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>
           </svg>
         </button>
-        <div class="datepicker" id="startPicker" hidden></div>
       </div>
       <div>
         <label class="f">عدد الأيام</label>
@@ -237,6 +236,7 @@ input:focus{outline:none;border-color:var(--sea-600);box-shadow:0 0 0 4px rgba(2
         </div>
       </div>
     </div>
+    <div class="datepicker" id="startPicker" hidden></div>
     <div style="margin-top:14px">
       <label class="f">عدد الأفراد</label>
       <div class="stepper">
