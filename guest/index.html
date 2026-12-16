@@ -1170,9 +1170,8 @@ body.compact main{margin-top:-20px}
       $('#gameList').innerHTML = list.map((g) => {
         const unit = g.per === 'trip' ? 'للرحلة' : 'للفرد';
         return '<div class="ev"><div class="top"><div style="flex:1;min-width:0">' +
-          '<h3>' + g.name + '</h3><div class="when">' + unit + '</div></div>' +
-          '<span class="pillx">' + money(g.price) + '</span></div>' +
-          '<div class="rowb"><div class="price num">' + money(g.price) + ' <small>' + unit + '</small></div>' +
+          '<h3>' + g.name + '</h3>' +
+          '<div class="when">' + money(g.price) + ' ' + unit + '</div></div>' +
           '<button type="button" class="btn" data-gm="' + g.id + '">احجز</button></div></div>';
       }).join('');
       $('#gameList').querySelectorAll('[data-gm]').forEach((b) => {
